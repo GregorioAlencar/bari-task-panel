@@ -9,6 +9,7 @@ import { useTasks } from "@/lib/hooks/use-tasks";
 import { useState } from "react";
 
 const TasksPage = () => {
+  // Adicionando comentário só para testar
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState<StatusFilter>("all");
   const [isModalOpen, setIsModalOpen] = useState(false);
