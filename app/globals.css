@@ -108,3 +108,17 @@ body {
   color: #f4f4f5 !important;
   fill: #f4f4f5 !important;
 }
+
+.ant-picker-header-prev-btn,
+.ant-picker-header-next-btn,
+.ant-picker-header-super-prev-btn,
+.ant-picker-header-super-next-btn {
+  color: #f4f4f5 !important;
+}
+
+.ant-picker-header-prev-btn .anticon,
+.ant-picker-header-next-btn .anticon,
+.ant-picker-header-super-prev-btn .anticon,
+.ant-picker-header-super-next-btn .anticon {
+  color: #f4f4f5 !important;
+}

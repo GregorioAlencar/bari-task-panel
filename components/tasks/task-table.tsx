@@ -100,11 +100,7 @@ const TaskTable = ({
       render: (priority: TaskPriority) => {
         const config = priorityConfig[priority];
 
-        return (
-          <Tag className={config.colorClassName} bordered={false}>
-            {config.label}
-          </Tag>
-        );
+        return <Tag className={config.colorClassName}>{config.label}</Tag>;
       },
     },
     {
@@ -152,7 +148,6 @@ const TaskTable = ({
                 ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
                 : "border-amber-500/30 bg-amber-500/10 text-amber-400"
             }
-            bordered={false}
           >
             {done ? "Concluída" : "Pendente"}
           </Tag>
