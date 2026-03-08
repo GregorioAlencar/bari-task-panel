@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bari Task Panel
 
-## Getting Started
+Painel de tarefas desenvolvido como teste técnico, com foco em operações básicas de CRUD, filtros, persistência local e interface responsiva.
 
-First, run the development server:
+## Sobre o projeto
+
+A aplicação permite registrar e acompanhar tarefas do dia a dia em uma interface simples e objetiva. O projeto foi construído com Next.js e TypeScript, utilizando Ant Design como biblioteca de componentes e Tailwind CSS para apoio visual e customização do layout.
+
+## Funcionalidades
+
+- Listagem de tarefas
+- Criação de nova tarefa por modal
+- Edição de tarefa existente
+- Remoção de tarefa com confirmação
+- Marcação de tarefa como concluída ou pendente
+- Busca por título
+- Filtro por status
+- Persistência de dados com `localStorage`
+- Carregamento inicial com mock de tarefas
+- Responsividade para mobile e desktop
+
+## Regras de funcionamento
+
+Ao abrir a página:
+
+- se existirem dados no `localStorage`, eles são utilizados
+- caso contrário, o sistema carrega o mock inicial de tarefas
+
+Após qualquer alteração:
+
+- criar
+- editar
+- excluir
+- concluir
+
+os dados são atualizados e persistidos no `localStorage`.
+
+## Tecnologias utilizadas
+
+- Next.js
+- TypeScript
+- React
+- Ant Design
+- Tailwind CSS
+- Lucide React
+
+## Ambiente
+
+Desenvolvido com:
+
+- Node.js 20.19.1
+- npm 11.4.2
+
+## Como rodar o projeto
+
+### 1. Clonar o repositório
+
+git clone https://github.com/GregorioAlencar/bari-task-panel.git
+
+### 2. Instalar dependências
+
+npm install
+
+## Scripts disponíveis
+
+Rodar em desenvolvimento
+
+npm run dev
+
+## A aplicação estará disponível em:
+
+http://localhost:3000/tasks
+
+## Gerar build
+
+npm run build
+
+Executar versão de produção
+
+npm run start
+
+## Estrutura principal do projeto
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+app/
+  tasks/
+    page.tsx
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+components/
+  layout/
+  tasks/
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+lib/
+  data/
+  hooks/
+  types/

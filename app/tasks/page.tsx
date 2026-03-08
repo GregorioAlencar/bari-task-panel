@@ -70,32 +70,34 @@ const TasksPage = () => {
   };
 
   return (
-    <AppLayout>
-      <TaskFilters
-        search={search}
-        onSearchChange={setSearch}
-        status={status}
-        onStatusChange={setStatus}
-        onNewTask={handleNewTask}
-        totalTasks={totalTasks}
-        pendingTasks={pendingTasks}
-        completedTasks={completedTasks}
-      />
+    <>
+      <AppLayout>
+        <TaskFilters
+          search={search}
+          onSearchChange={setSearch}
+          status={status}
+          onStatusChange={setStatus}
+          onNewTask={handleNewTask}
+          totalTasks={totalTasks}
+          pendingTasks={pendingTasks}
+          completedTasks={completedTasks}
+        />
 
-      <TaskModalForm
-        open={isModalOpen}
-        onClose={handleCloseModal}
-        onSave={handleSaveTask}
-        editingTask={editingTask}
-      />
+        <TaskModalForm
+          open={isModalOpen}
+          onClose={handleCloseModal}
+          onSave={handleSaveTask}
+          editingTask={editingTask}
+        />
 
-      <TaskTable
-        tasks={filteredTasks}
-        onEdit={handleEditTask}
-        onDelete={handleDeleteTask}
-        onToggleDone={handleToggleTaskStatus}
-      />
-    </AppLayout>
+        <TaskTable
+          tasks={filteredTasks}
+          onEdit={handleEditTask}
+          onDelete={handleDeleteTask}
+          onToggleDone={handleToggleTaskStatus}
+        />
+      </AppLayout>
+    </>
   );
 };
 
