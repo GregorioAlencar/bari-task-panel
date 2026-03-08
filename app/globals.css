@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #27272a; /* zinc-800 */
-  --foreground: #f4f4f5; /* zinc-100 */
+  --background: #27272a;
+  --foreground: #f4f4f5;
 }
 
 * {
@@ -47,13 +47,6 @@ body {
   box-shadow: none !important;
 }
 
-
-.ant-select-selection-item,
-.ant-select-item,
-.ant-select-item-option-content {
-  color: #f4f4f5 !important;
-}
-
 .ant-select-dropdown {
   background: #27272a !important;
   border: 1px solid #3f3f46 !important;
@@ -82,7 +75,7 @@ body {
 
 .ant-modal-close:hover {
   color: #f4f4f5 !important;
-  background: #27272a !important; /* zinc-800 */
+  background: #27272a !important;
 }
 
 .ant-select-selection-placeholder {
@@ -114,4 +107,18 @@ body {
 .ant-select-suffix svg {
   color: #f4f4f5 !important;
   fill: #f4f4f5 !important;
+}
+
+.ant-picker-header-prev-btn,
+.ant-picker-header-next-btn,
+.ant-picker-header-super-prev-btn,
+.ant-picker-header-super-next-btn {
+  color: #f4f4f5 !important;
+}
+
+.ant-picker-header-prev-btn .anticon,
+.ant-picker-header-next-btn .anticon,
+.ant-picker-header-super-prev-btn .anticon,
+.ant-picker-header-super-next-btn .anticon {
+  color: #f4f4f5 !important;
 }

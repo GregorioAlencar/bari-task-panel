@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Task } from "@/lib/types/task";
-import { initialTasks } from "@/lib/data/tasks";
+import { initialTasks } from "../data/tasks";
 import { getStoredTasks, saveTasksToStorage } from "@/lib/data/tasks-storage";
 
 export const useTasks = () => {
@@ -31,6 +31,6 @@ export const useTasks = () => {
     setTasks,
     isHydrated,
   };
-}
+};
 
 export default useTasks;

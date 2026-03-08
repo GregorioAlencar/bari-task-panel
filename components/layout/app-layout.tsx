@@ -7,7 +7,7 @@ interface AppLayoutProps {
 
 const AppLayout = ({ children }: AppLayoutProps) => {
   return (
-    <div className="min-h-screen bg-zinc-500 text-zinc-100 ">
+    <div className="min-h-screen text-zinc-100">
       <header className="border-b border-zinc-800 bg-zinc-900/60 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-6 sm:px-6 lg:px-8">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-zinc-800">

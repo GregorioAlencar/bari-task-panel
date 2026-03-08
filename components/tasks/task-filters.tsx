@@ -31,19 +31,19 @@ const TaskFilters = ({
 }: TaskFiltersProps) => {
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="rounded-xl border border-zinc-800 bg-zinc-800 p-4">
-          <p className="text-xs text-zinc-400">Total</p>
+      <div className="grid grid-cols-3 gap-3 sm:grid-cols-3">
+        <div className="flex flex-col items-center rounded-xl border border-zinc-700 bg-zinc-600 p-4">
+          <p className="text-xs text-zinc-100">Total</p>
           <p className="text-2xl font-bold text-zinc-100">{totalTasks}</p>
         </div>
 
-        <div className="rounded-xl border border-zinc-800 bg-zinc-800 p-4">
-          <p className="text-xs text-zinc-400">Pendentes</p>
+        <div className="flex flex-col items-center rounded-xl border border-zinc-700 bg-zinc-600 p-4">
+          <p className="text-xs text-zinc-100">Pendentes</p>
           <p className="text-2xl font-bold text-yellow-400">{pendingTasks}</p>
         </div>
 
-        <div className="rounded-xl border border-zinc-800 bg-zinc-800 p-4">
-          <p className="text-xs text-zinc-400">Concluídas</p>
+        <div className="flex flex-col items-center rounded-xl border border-zinc-700 bg-zinc-600 p-4">
+          <p className="text-xs text-zinc-100">Concluídas</p>
           <p className="text-2xl font-bold text-emerald-400">
             {completedTasks}
           </p>
@@ -59,11 +59,10 @@ const TaskFilters = ({
           className="task-search-input flex-1"
         />
 
-        <div className="flex gap-3">
+        <div className="flex gap-3 justify-around">
           <Select
             value={status}
-            prefix={<FilterOutlined />}
-            onChange={(value) => onStatusChange(value)}
+            onChange={(value: StatusFilter) => onStatusChange(value)}
             style={{ width: 160 }}
             className="task-filter-select"
             options={[
@@ -74,7 +73,7 @@ const TaskFilters = ({
           />
 
           <Button type="primary" icon={<PlusOutlined />} onClick={onNewTask}>
-            Nova
+            Nova tarefa
           </Button>
         </div>
       </div>

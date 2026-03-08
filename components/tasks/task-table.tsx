@@ -6,7 +6,6 @@ import {
   CalendarOutlined,
   DeleteOutlined,
   EditOutlined,
-  ExclamationCircleOutlined,
 } from "@ant-design/icons";
 import { Task, TaskPriority } from "@/lib/types/task";
 
@@ -73,6 +72,7 @@ const TaskTable = ({
       title: "Título",
       dataIndex: "title",
       key: "title",
+      align: "left",
       render: (_, task) => (
         <div className="max-w-[320px]">
           <p
@@ -96,17 +96,11 @@ const TaskTable = ({
       dataIndex: "priority",
       key: "priority",
       width: 140,
+      align: "center",
       render: (priority: TaskPriority) => {
         const config = priorityConfig[priority];
 
-        return (
-          <Tag
-            variant="filled"
-            className={`rounded-full px-3 py-1 text-xs font-medium ${config.colorClassName}`}
-          >
-            {config.label}
-          </Tag>
-        );
+        return <Tag className={config.colorClassName}>{config.label}</Tag>;
       },
     },
     {
@@ -114,6 +108,7 @@ const TaskTable = ({
       dataIndex: "dueDate",
       key: "dueDate",
       width: 180,
+      align: "center",
       render: (_, task) => {
         const overdue = isOverdue(task.dueDate, task.done);
 
@@ -124,8 +119,6 @@ const TaskTable = ({
                 className={overdue ? "text-red-400" : "text-zinc-500"}
               />
             )}
-
-            {overdue && <ExclamationCircleOutlined className="text-red-400" />}
 
             <span
               className={
@@ -145,17 +138,16 @@ const TaskTable = ({
       dataIndex: "done",
       key: "done",
       width: 180,
+      align: "center",
       render: (done: boolean, task) => (
         <div className="flex items-center gap-3">
           <Switch checked={done} onChange={() => onToggleDone(task.id)} />
-
           <Tag
-            variant="filled"
-            className={`rounded-full px-3 py-1 text-xs font-medium ${
+            className={
               done
-                ? "bg-emerald-500/10 text-emerald-400"
-                : "bg-amber-500/10 text-amber-400"
-            }`}
+                ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
+                : "border-amber-500/30 bg-amber-500/10 text-amber-400"
+            }
           >
             {done ? "Concluída" : "Pendente"}
           </Tag>
@@ -165,15 +157,18 @@ const TaskTable = ({
     {
       title: "Ações",
       key: "actions",
-      align: "right",
       width: 140,
+      align: "center",
       render: (_, task) => (
         <div className="flex items-center justify-end gap-2">
           <Button
             type="text"
             icon={<EditOutlined />}
+            aria-label={`Editar tarefa ${task.title}`}
             onClick={() => onEdit(task)}
-          />
+          >
+            Editar
+          </Button>
 
           <Popconfirm
             title="Excluir tarefa"
@@ -182,7 +177,14 @@ const TaskTable = ({
             cancelText="Cancelar"
             onConfirm={() => onDelete(task.id)}
           >
-            <Button type="text" danger icon={<DeleteOutlined />} />
+            <Button
+              type="text"
+              aria-label={`Excluir tarefa ${task.title}`}
+              danger
+              icon={<DeleteOutlined />}
+            >
+              Excluir
+            </Button>
           </Popconfirm>
         </div>
       ),
@@ -222,7 +224,7 @@ const TaskTable = ({
           return (
             <div
               key={task.id}
-              className={`rounded-2xl border border-zinc-800 bg-zinc-900 p-4 ${
+              className={`rounded-2xl border border-zinc-800 bg-zinc-700 p-4 ${
                 task.done ? "opacity-70" : ""
               }`}
             >
@@ -243,12 +245,7 @@ const TaskTable = ({
                   )}
                 </div>
 
-                <Tag
-                  variant="filled"
-                  className={`rounded-full px-3 py-1 text-xs font-medium ${priority.colorClassName}`}
-                >
-                  {priority.label}
-                </Tag>
+                <Tag variant="filled">{priority.label}</Tag>
               </div>
 
               <div className="mt-4 space-y-3">
@@ -272,14 +269,7 @@ const TaskTable = ({
                       onChange={() => onToggleDone(task.id)}
                     />
 
-                    <Tag
-                      variant="filled"
-                      className={`rounded-full px-3 py-1 text-xs font-medium ${
-                        task.done
-                          ? "bg-emerald-500/10 text-emerald-400"
-                          : "bg-amber-500/10 text-amber-400"
-                      }`}
-                    >
+                    <Tag variant="filled">
                       {task.done ? "Concluída" : "Pendente"}
                     </Tag>
                   </div>
@@ -288,8 +278,11 @@ const TaskTable = ({
                     <Button
                       type="text"
                       icon={<EditOutlined />}
+                      aria-label={`Editar tarefa ${task.title}`}
                       onClick={() => onEdit(task)}
-                    />
+                    >
+                      Editar
+                    </Button>
 
                     <Popconfirm
                       title="Excluir tarefa"
@@ -298,7 +291,14 @@ const TaskTable = ({
                       cancelText="Cancelar"
                       onConfirm={() => onDelete(task.id)}
                     >
-                      <Button type="text" danger icon={<DeleteOutlined />} />
+                      <Button
+                        type="text"
+                        aria-label={`Excluir tarefa ${task.title}`}
+                        danger
+                        icon={<DeleteOutlined />}
+                      >
+                        Excluir
+                      </Button>
                     </Popconfirm>
                   </div>
                 </div>
