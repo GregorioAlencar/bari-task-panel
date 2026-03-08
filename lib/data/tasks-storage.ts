@@ -4,17 +4,17 @@ import { Task } from "@/lib/types/task";
 
 const TASKS_STORAGE_KEY = "tasks";
 
-const getStoredTasks = (): Task[] | null => {
-  if (typeof window === "undefined") return null;
+const getStoredTasks = (): Task[] => {
+  if (typeof window === "undefined") return [];
 
   const storedValue = localStorage.getItem(TASKS_STORAGE_KEY);
 
-  if (!storedValue) return null;
+  if (!storedValue) return [];
 
   try {
     return JSON.parse(storedValue) as Task[];
   } catch {
-    return null;
+    return [];
   }
 };
 
